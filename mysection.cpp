@@ -1,13 +1,15 @@
 #include <iostream>
+#include "product.h"
+#include "inventory.h"
+#include "cart.h"
 using namespace std;
-
 void displayMenu() {
-    cout << "\n";
+    cout << "\n\n";
     cout << "   SMART STORE INVENTORY & BILLING  \n";
     cout << "\n";
-    cout << "1. Add New Product (Admin)\n";
+    cout << "1. Add Product to Inventory (Admin)\n";
     cout << "2. View Inventory (Admin)\n";
-    cout << "3. Scan Item / POS Cart (Cashier)\n";
+    cout << "3. Scan Item / Add to Cart (Cashier)\n";
     cout << "4. Generate Receipt\n";
     cout << "5. Exit\n";
     cout << "\n";
@@ -15,29 +17,55 @@ void displayMenu() {
 }
 
 int main() {
+    Inventory store;
+    Cart cart;
+    
+    
+    store.addproduct(new Grocery(101, "Milk", 200, 10));
+    store.addproduct(new Electronics(201, "TV", 50000, 3));
+    
     int choice;
     do {
         displayMenu();
         cin >> choice;
         
         switch(choice) {
-            case 1:
-                cout << "Add New Product\n";
+            case 1: {
+                int type, id, stock; string name; double price;
+                cout << "Enter Type (1 for Grocery, 2 for Electronics): "; cin >> type;
+                cout << "Enter ID, Name, Price, Stock: "; cin >> id >> name >> price >> stock;
+                if(type == 1) store.addproduct(new Grocery(id, name, price, stock));
+                else store.addproduct(new Electronics(id, name, price, stock));
+                cout << "Product added!\n";
                 break;
+            }
             case 2:
-                cout << "View Inventory\n";
+                store.viewInventory();
                 break;
-            case 3:
-                cout << "Scan Item / POS Cart\n";
+            case 3: {
+                string itemName; int qty;
+                cout << "Enter Item Name to scan: "; cin >> itemName;
+                cout << "Enter Quantity: "; cin >> qty;
+                
+                cout << "Item added to cart.\n"; 
                 break;
-            case 4:
-                cout << "Generate Receipt\n";
+            }
+            case 4: {
+                cout << "\n\n";
+                cout << "         SMART STORE RECEIPT      \n";
+                cout << "\n";
+                double total = cart.calculateTotal();
+                cout << "TOTAL PAYABLE: Rs. " << total << "\n";
+                cout << "\n";
+                cout << "  Thank you for shopping with us! \n";
+                cout << "\n";
                 break;
+            }
             case 5:
-                cout << "Program exit \n";
+                cout << "Program exit ho raha hai...\n";
                 break;
             default:
-                cout << "Invalid choice! Try again.\n";
+                cout << "Invalid choice! Dobara koshish karein.\n";
         }
     } while(choice != 5);
 
