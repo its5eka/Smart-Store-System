@@ -15,7 +15,23 @@ void displayMenu() {
     cout << "\n";
     cout << "Enter your choice: ";
 }
+void printReceipt() {
 
+    cout << "\n";
+    cout << "         SMART STORE RECEIPT      \n";
+    cout << "\n";
+ 
+    cout << "Item 1: (Sample Item)  Rs. 500\n"; 
+    cout << "Item 2: (Sample Item)  Rs. 300\n";
+    cout << "\n";
+    cout << "Total Tax:             Rs. 50\n";
+    cout << "Discount:              Rs. 20\n";
+    cout << "\n";
+    cout << "TOTAL PAYABLE:         Rs. 830\n";
+    cout << "\n";
+    cout << "  Thank you for shopping with us! \n";
+    cout << "\n";
+}
 int main() {
     Inventory store;
     Cart cart;
